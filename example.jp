@@ -1,0 +1,10 @@
+取り込む "./hajimu_zip.hjp" として P
+表示(P["作成"]("text.zip","test.txt","日本語"))
+表示(P["read_text"]("text.zip","test.txt"))
+表示(P["pack"]("a.zip",[["sub/file.bin","input.bin"],["data.csv","data.csv"]]))
+表示(P["展開"]("a.zip","sub/file.bin","copy.bin"))
+P["extract"]("a.zip","data.csv","copy.bin")
+表示(P["last_error"]() != "")
+P["pack"]("a.zip",[["../bad","input.bin"]])
+表示(P["エラー"]() != "")
+表示(len(P["一覧"]("a.zip")))
