@@ -4,6 +4,7 @@
 #include <set>
 #include <archive.h>
 #include <archive_entry.h>
+#include "filename_locale.hpp"
 static void verify(archive* ar,int rc){
     if(rc!=ARCHIVE_OK) throw runtime_error(archive_error_string(ar)?archive_error_string(ar):"ZIP処理失敗");
 }
@@ -41,10 +42,12 @@ static void addEntry(archive* ar,string name,string data,bool fromDisk){
     verify(ar,archive_write_finish_entry(ar));
 }
 static Value writeZip(int argc,Args a){
+    ArchiveFilenameLocale filenameLocale;
     Output file(str(a[0]));
     unique_ptr<archive,decltype(&archive_write_free)> out(archive_write_new(),archive_write_free);
     auto ar=out.get();
     verify(ar,archive_write_set_format_zip(ar));
+    verify(ar,archive_write_set_format_option(ar,"zip","hdrcharset","UTF-8"));
     verify(ar,archive_write_open_fd(ar,file.descriptor()));
     if(argc==3) addEntry(ar,str(a[1]),str(a[2]),false);
     else {
@@ -64,6 +67,7 @@ static Value writeZip(int argc,Args a){
 }
 // 保存先は呼び出し元が指定した単一ファイル。アーカイブの項目名をパスにしない。
 template<bool list> static Value readZip(int argc,Args a){
+    ArchiveFilenameLocale filenameLocale;
     unique_ptr<archive,decltype(&archive_read_free)> in(archive_read_new(),archive_read_free);
     auto ar=in.get();
     verify(ar,archive_read_support_format_zip(ar));

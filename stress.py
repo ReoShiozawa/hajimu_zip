@@ -1,5 +1,5 @@
 """公開するプラグインを実際のはじむで検証する。"""
-import pathlib, subprocess, sys, tempfile, zipfile, csv
+import os, pathlib, subprocess, sys, tempfile, zipfile, csv
 import xml.etree.ElementTree as ET
 
 pkg=sys.argv[1]
@@ -20,6 +20,19 @@ with tempfile.TemporaryDirectory() as tmp:
     if r.returncode or r.stdout.splitlines()!=expected:
         raise RuntimeError((r.returncode,r.stdout[:600],r.stderr[:900],expected))
     if pkg=="zip":
+        jp_name="資料/集計.txt"
+        code=file.read_text(encoding="utf-8").splitlines()[0]
+        with zipfile.ZipFile(d/"from-python.zip","w") as fixture:
+            fixture.writestr(jp_name,"OK".encode())
+        file.write_text(code+'\n'+f'表示(P["write_text"]("unicode.zip","{jp_name}","日本語"))\n'
+                        +f'表示(P["list"]("from-python.zip")[0]=="{jp_name}")\n'
+                        +f'表示(P["read_text"]("from-python.zip","{jp_name}"))\n',encoding="utf-8")
+        result=subprocess.run([exe,file],cwd=d,env=dict(os.environ,LC_ALL="C",LANG="C"),
+                              capture_output=True,text=True,encoding="utf-8",timeout=10)
+        assert result.returncode==0 and result.stdout.splitlines()==["真","真","OK"],result
+        with zipfile.ZipFile(d/"unicode.zip") as external:
+            assert external.getinfo(jp_name).flag_bits & 0x800
+            assert external.read(jp_name).decode()=="日本語"
         assert (d/"copy.bin").read_bytes()==payload
         with zipfile.ZipFile(d/"a.zip") as z:
             assert z.read("sub/file.bin")==payload and z.testzip() is None
