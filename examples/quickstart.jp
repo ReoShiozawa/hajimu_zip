@@ -1,0 +1,3 @@
+取り込む "hajimu_zip" として P
+P["作成"]("notes.zip","資料/メモ.txt","はじむ")
+表示(P["読込"]("notes.zip","資料/メモ.txt"))

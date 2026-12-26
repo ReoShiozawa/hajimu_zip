@@ -1,18 +1,68 @@
-# hajimu_zip 0.3.0
+# hajimu_zip
 
-はじむ v1.5.2向け。単一スレッドで使用し、失敗時は直後に「エラー」または last_error() を呼びます。
+ZIP archive tools for Hajimu · [v0.3.1](https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.3.1) · [API](#api) · [技術資料](docs/usage.md) · [変更履歴](CHANGELOG.md)
 
-作成/write_text(path,項目名,本文)、一覧/list(path)、読込/read_text(path,項目名)、圧縮/pack(path,[[項目名,入力パス],...])、展開/extract(path,項目名,出力先ファイル)。packとextractはバイナリ対応。出力先は呼び出し元で指定し、展開時に既存ファイルは置換しません。圧縮時はZIPを置換します。テキスト16MiB、ファイル単位512MiB、1万項目まで。UTF-8を使用してください。
+文字列やファイルをZIPにまとめ、項目の一覧取得や指定項目だけの展開ができます。
 
-libarchiveが必要です（Homebrew libarchive、Ubuntu libarchive-dev、MSYS2 UCRT64 libarchive）。例にはinput.binとdata.csvを用意してください。
+## 導入
 
-## 検証
+[はじむ](https://github.com/ReoShiozawa/hajimu) v1.5.2 と最新の署名付き公式レジストリで確認しています。対象は macOS arm64、Ubuntu 24.04 x64、Windows x64 です。
 
-C++17とmakeでビルド。WindowsはMSYS2 UCRT64。はじむ本体を指定して次のコマンドを実行します。
+```sh
+# 新しいディレクトリでのみ初期化
+hajimu pkg init
+hajimu pkg add hajimu_zip
+hajimu pkg audit
+```
+
+既存プロジェクトは初期化せず、更新時は `hajimu pkg update hajimu_zip` を実行します。名前が見つからない場合は[公式一覧の更新と実行環境の準備](https://github.com/ReoShiozawa/hajimu/blob/main/docs/PACKAGE_MANAGEMENT_V2.md)を確認してください。
+
+| macOS | Ubuntu 24.04 | Windows・MSYS2 UCRT64 |
+|---|---|---|
+| `brew install libarchive` | `apt install libarchive-dev` | `pacman -S --needed mingw-w64-ucrt-x86_64-libarchive` |
+
+ソースビルド用の開発ファイルも含みます。WindowsではUCRT64のbinをPATHに含めてください。
+
+## 最初のプログラム
+
+項目名には相対パスを指定します。バイナリは read_text でなく extract で新規の保存先に展開します。
+
+[examples/quickstart.jp](examples/quickstart.jp) をプロジェクト直下で `hajimu quickstart.jp` として実行します。
+
+```jp
+取り込む "hajimu_zip" として P
+P["作成"]("notes.zip","資料/メモ.txt","はじむ")
+表示(P["読込"]("notes.zip","資料/メモ.txt"))
+```
+
+出力例：
+
+```text
+はじむ
+```
+
+## API
+
+日本語名と英語名は同じ関数です。引数の順序も共通です。
+
+| 日本語 | 英語と引数 |
+|---|---|
+| `作成` | `write_text(path, name, text)` |
+| `圧縮` | `pack(path, entries)` |
+| `一覧` | `list(path)` |
+| `読込` | `read_text(path, name)` |
+| `展開` | `extract(path, name, dest)` |
+| `エラー` | `last_error()` |
+
+失敗時は次の操作の前に `P["エラー"]()` を確認してください。通常の戻り値が偽、空配列、0の場合と区別できます。制限とデータ形式は[技術資料](docs/usage.md)を参照してください。
+
+## 開発とテスト
+
+C++17、make、Python 3を使います。リポジトリ直下で実行してください。
 
 ```sh
 make
 python3 stress.py zip /path/to/nihongo
 ```
 
-[はじむの実行例](example.jp) はローカルの .hjp を読み込みます。公式パッケージ導入後は取り込み先を "hajimu_zip" に変更してください。
+修正PRには、変更前に失敗して変更後に成功する最小の例を添えてください。[不具合報告](https://github.com/ReoShiozawa/hajimu_zip/issues/new)にはOS、はじむとパッケージの版、期待結果、実際の出力を記載し、認証情報や個人データは除いてください。
