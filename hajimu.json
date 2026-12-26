@@ -4,6 +4,7 @@
   "version": "0.3.1",
   "description": "ZIP内のテキスト読み書き",
   "author": "HajimuProject開発チーム",
+  "license": "MIT",
   "language": "C++17",
   "entry": "hajimu_zip.hjp",
   "platforms": [
