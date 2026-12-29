@@ -18,6 +18,10 @@ browser_FLAGS = $(shell pkg-config --cflags --libs json-c libcurl)
 python_FLAGS = $(shell python3-config --embed --includes --ldflags)
 PACKAGES := $(patsubst %/plugin.cpp,%,$(wildcard */plugin.cpp))
 .PHONY: all test
+.DEFAULT_GOAL := all
+test: all
+	python3 stress.py zip "$(HAJIMU)"
+	python3 tests/regression.py "$(HAJIMU)"
 all: $(addprefix hajimu_,$(addsuffix .hjp,$(PACKAGES)))
 hajimu_zip.hjp: zip/filename_locale.hpp
 hajimu_%.hjp: %/plugin.cpp common.hpp $(wildcard db.hpp files.hpp output.hpp) $(SDK)/hajimu_plugin.h $(SDK)/hajimu_abi.h

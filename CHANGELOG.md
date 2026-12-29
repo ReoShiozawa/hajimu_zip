@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- フォルダー圧縮、展開容量制限、一括展開と中断、既存ZIPを残す別名編集に対応。
+- 共通のエラー情報取得 API `error_info` を追加。
+
 ## 0.3.1
 
 - Cロケールで日本語のZIP項目名が破損する問題を修正。 [#2](https://github.com/ReoShiozawa/hajimu_zip/pull/2)

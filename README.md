@@ -1,6 +1,6 @@
 # hajimu_zip
 
-ZIP archive tools for Hajimu · [v0.3.1](https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.3.1) · [API](#api) · [技術資料](docs/usage.md) · [変更履歴](CHANGELOG.md)
+ZIP archive tools for Hajimu · [v0.4.0](https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.4.0) · [API](#api) · [技術資料](docs/usage.md) · [変更履歴](CHANGELOG.md)
 
 文字列やファイルをZIPにまとめ、項目の一覧取得や指定項目だけの展開ができます。
 
@@ -52,6 +52,13 @@ P["作成"]("notes.zip","資料/メモ.txt","はじむ")
 | `一覧` | `list(path)` |
 | `読込` | `read_text(path, name)` |
 | `展開` | `extract(path, name, dest)` |
+| `フォルダー圧縮` | `pack_dir(path, sourceDirectory, level)` |
+| `一括展開` | `extract_all(path, newDirectory)` |
+| `制限展開` | `extract_limited(path, newDirectory, maxBytes)` |
+| `編集保存` | `revise(path, newZip, additions, removals)` |
+| `展開開始` | `extract_begin(path, newDirectory, maxBytes)` |
+| `展開続行` | `extract_step(handle)` |
+| `展開中断` | `extract_cancel(handle)` |
 | `エラー` | `last_error()` |
 
 失敗時は次の操作の前に `P["エラー"]()` を確認してください。通常の戻り値が偽、空配列、0の場合と区別できます。制限とデータ形式は[技術資料](docs/usage.md)を参照してください。
@@ -63,6 +70,7 @@ C++17、make、Python 3を使います。リポジトリ直下で実行してく
 ```sh
 make
 python3 stress.py zip /path/to/nihongo
+python3 tests/regression.py /path/to/nihongo
 ```
 
 修正PRには、変更前に失敗して変更後に成功する最小の例を添えてください。[不具合報告](https://github.com/ReoShiozawa/hajimu_zip/issues/new)にはOS、はじむとパッケージの版、期待結果、実際の出力を記載し、認証情報や個人データは除いてください。
