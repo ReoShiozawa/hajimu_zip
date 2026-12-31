@@ -78,3 +78,5 @@ python3 tests/regression.py /path/to/nihongo
 ## ライセンス
 [MIT License](LICENSE) © 2026 Reo Shiozawa。
 [第三者の権利表示と再配布条件](THIRD_PARTY_NOTICES.txt)も参照してください。
+
+バイナリ項目の上限付き分割読込・CRC32確認・新規ZIPへのバイト書込は [使用例](docs/usage.md#バイナリの項目を少しずつ読む) を参照してください。

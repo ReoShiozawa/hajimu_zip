@@ -349,7 +349,12 @@ static Value advanceJob(int,Args a){
         throw;
     }
 }
-PLUGIN("hajimu_zip",API("作成","write_text",writeZip<false>,3),API("圧縮","pack",writeZip<false>,2),
+#include "binary_entry.hpp"
+PLUGIN("hajimu_zip",
+       API("バイト読込開始","binary_open",binary_entry::begin,3),
+       API("バイト読込続行","binary_read",binary_entry::step,2),
+       API("バイト読込中断","binary_cancel",binary_entry::cancel,1),
+       API("バイト書込","write_bytes",binary_entry::write,3),API("作成","write_text",writeZip<false>,3),API("圧縮","pack",writeZip<false>,2),
        API("フォルダー圧縮","pack_dir",writeZip<true>,3),
        API("展開開始","extract_begin",start,3),API("展開続行","extract_step",advanceJob,1),
        API("展開中断","extract_cancel",cancel,1),
