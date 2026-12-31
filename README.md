@@ -1,6 +1,6 @@
 # hajimu_zip
 
-ZIP archive tools for Hajimu · [v0.4.0](https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.4.0) · [API](#api) · [技術資料](docs/usage.md) · [変更履歴](CHANGELOG.md)
+ZIP archive tools for Hajimu · [v0.5.0](https://github.com/ReoShiozawa/hajimu_zip/releases/tag/v0.5.0) · [API](#api) · [技術資料](docs/usage.md) · [変更履歴](CHANGELOG.md)
 
 文字列やファイルをZIPにまとめ、項目の一覧取得や指定項目だけの展開ができます。
 
