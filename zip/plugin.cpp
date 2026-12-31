@@ -350,7 +350,9 @@ static Value advanceJob(int,Args a){
     }
 }
 #include "binary_entry.hpp"
+#include "verify_archive.hpp"
 PLUGIN("hajimu_zip",
+       API("全体検証","verify_archive",verification::validate,4),
        API("バイト読込開始","binary_open",binary_entry::begin,3),
        API("バイト読込続行","binary_read",binary_entry::step,2),
        API("バイト読込中断","binary_cancel",binary_entry::cancel,1),
