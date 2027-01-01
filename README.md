@@ -80,3 +80,5 @@ python3 tests/regression.py /path/to/nihongo
 [第三者の権利表示と再配布条件](THIRD_PARTY_NOTICES.txt)も参照してください。
 
 バイナリ項目の上限付き分割読込・CRC32確認・新規ZIPへのバイト書込は [使用例](docs/usage.md#バイナリの項目を少しずつ読む) を参照してください。
+
+SHA-256を別経路で確認できる項目を段階的に新規保存するには [検証してから展開](docs/usage.md#期待ハッシュが分かっている1項目だけを検証後に保存する) を使えます。
