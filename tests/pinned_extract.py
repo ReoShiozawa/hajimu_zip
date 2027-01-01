@@ -89,9 +89,18 @@ print(json_encode([ticks,v,Z["pinned_extract_cancel"](h)]))
     assert exhaust(start('late.zip','chosen','partial',digest(b'YES')))[1] is None
     assert not (root/'partial').exists() and not list(root.glob('.hjp-*'))
     if len(sys.argv)>2:
-        folder=Path(sys.argv[2]); h=(folder/'parts.hjm').read_bytes(); step=(folder/'block.step').read_bytes()
-        make('cad.zip',[('part.step',step),('parts.hjm',h)])
-        finish('cad.zip','part.step','r.step',step);finish('cad.zip','parts.hjm','r.hjm',h)
+        folder=Path(sys.argv[2]); h=(folder/'parts.model.json').read_bytes(); step=(folder/'block.step').read_bytes()
+        make('cad.zip',[('part.step',step),('parts.model.json',h)])
+        finish('cad.zip','part.step','r.step',step);finish('cad.zip','parts.model.json','r.model.json',h)
         assert b'ISO-10303-21;' in step and len(json.loads(h)['occurrences'])==2
         print('PASS SHA-exact neutral native CAD STEP and model-package snapshot')
+        # The public model-package format above is NOT the desktop HJM file format.
+        # A caller may provide a freshly generated neutral desktop file separately.
+        app_file=folder/'modeler.hjm'
+        if app_file.is_file():
+            native=app_file.read_bytes()
+            make('desktop.zip',[('modeler.hjm',native)])
+            finish('desktop.zip','modeler.hjm','roundtrip.hjm',native)
+            print('PASS SHA-exact separate caller-provided desktop HJM archive member')
+
 print('PASS independent 3MF, ZIP64 local entry, CRC, total/ratio/count, >3MiB/64KiB, cancellation, wrong digest, no overwrite, no partial')
